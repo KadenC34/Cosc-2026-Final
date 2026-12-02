@@ -9,6 +9,7 @@
 
 using namespace std;
 
+// Game Configuration
 bool gameOver;
 bool gameWon;
 bool quit;
@@ -31,6 +32,7 @@ struct Position {
 
 vector<Position> tail;
 
+// Check whether a position is occupied by the snake
 bool IsSnakePosition(int x, int y) {
     if (headX == x && headY == y) {
         return true;
@@ -45,6 +47,7 @@ bool IsSnakePosition(int x, int y) {
     return false;
 }
 
+// Spawn fruit in an unoccupied location
 bool SpawnFruit() {
     vector<Position> availableSpaces;
 
@@ -68,6 +71,7 @@ bool SpawnFruit() {
     return true;
 }
 
+// Load saved high score
 void LoadHighScore() {
     ifstream file("snake_highscore.txt");
 
@@ -77,6 +81,7 @@ void LoadHighScore() {
     }
 }
 
+// Save high score to a file
 void SaveHighScore() {
     if (score > highScore) {
         highScore = score;
@@ -90,6 +95,7 @@ void SaveHighScore() {
     }
 }
 
+// Select game difficulty
 void ChooseDifficulty() {
     char choice;
 
@@ -126,6 +132,7 @@ void ChooseDifficulty() {
     }
 }
 
+// Original Setup function with added initialization
 void Setup() {
     gameOver = false;
     gameWon = false;
@@ -142,6 +149,7 @@ void Setup() {
     SpawnFruit();
 }
 
+// Original Draw function with high score display
 void Draw() {
     COORD cursorPosition;
     cursorPosition.X = 0;
@@ -205,6 +213,7 @@ void Draw() {
     cout << "Controls: W A S D | X to quit" << endl;
 }
 
+// Original Input function
 void Input() {
     if (_kbhit()) {
         switch (_getch()) {
@@ -237,6 +246,7 @@ void Input() {
     }
 }
 
+// Original Logic function with improved snake movement
 void Logic() {
     if (dir == STOP) {
         return;
@@ -273,12 +283,14 @@ void Logic() {
         break;
     }
 
+    // Wall collision detection
     if (headX >= width || headX < 0 ||
         headY >= height || headY < 0) {
         gameOver = true;
         return;
     }
 
+    // Self collision detection
     for (int i = 0; i < tail.size(); i++) {
         if (tail[i].x == headX && tail[i].y == headY) {
             gameOver = true;
@@ -286,8 +298,9 @@ void Logic() {
         }
     }
 
+    // Fruit collection
     if (ateFruit) {
-        score += 10;
+        score += 100;
 
         if (!SpawnFruit()) {
             gameWon = true;
@@ -296,6 +309,7 @@ void Logic() {
     }
 }
 
+// Display game over screen
 void GameOverScreen() {
     system("cls");
 
@@ -316,6 +330,7 @@ void GameOverScreen() {
     cout << "\nPress R to restart or X to exit." << endl;
 }
 
+// Main Game
 int main() {
     srand(static_cast<unsigned int>(time(NULL)));
 
